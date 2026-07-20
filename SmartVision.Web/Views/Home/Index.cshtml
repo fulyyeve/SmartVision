@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-column justify-content-center align-items-center mt-5 pt-5">
+    <h1 class="display-4 fw-bold">Welcome, <span style="color: #4a148c;">@User.Identity?.Name</span>!</h1>
+
+    <p class="lead text-muted text-center mt-3" style="max-width: 600px;">
+        You have successfully logged in to the SmartVision AI Control Panel. The system is ready to perform real-time object detection.
+    </p>
+
+    <div class="mt-5">
+        <a asp-controller="Camera" asp-action="Index" class="btn btn-lg px-5 py-3 shadow-sm" style="background-color: #4a148c; color: white; border-radius: 50px;">
+            Open Camera and Start Detection
+        </a>
+    </div>
+</div>

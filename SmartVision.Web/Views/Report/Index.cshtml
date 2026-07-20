@@ -1,0 +1,101 @@
+﻿@model IEnumerable<SmartVision.Web.Models.DetectionLog>
+
+@{
+    ViewData["Title"] = "Log History";
+}
+
+<div class="container mt-5 pt-4">
+    <h2 class="mb-4 fw-bold" style="color: #4a148c;">AI Detection Log History</h2>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-0">
+            <div class="p-4 bg-white border-bottom d-flex align-items-center justify-content-between" style="border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                <label for="Detection Interval" class="form-label fw-bold mb-0" style="color: #4a148c; font-size: 1.1rem;">
+                    Filter Detections
+                </label>
+
+                <select name="Intervals" id="Detection Interval" class="form-select shadow-sm border-0 fw-bold" style="width: 250px; background-color: #f3e5f5; color: #4a148c; border-radius: 10px; cursor: pointer;">
+                    <option value="">All Detections</option>
+                    <option value="<%50">Below 50% Confidence</option>
+                    <option value=">%50 & <%85">50% - 85% Confidence</option>
+                    <option value=">%85">Above 85% Confidence</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead style="background-color: #4a148c; color: white;">
+                        <tr>
+                            <th class="px-4 py-3">No</th>
+                            <th class="px-4 py-3">Detected Object</th>
+                            <th class="px-4 py-3">Confidence</th>
+                            <th class="px-4 py-3">Date & Time (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int counter = 1;
+                            foreach (var log in Model)
+                            {
+                                <tr>
+                                    <td class="px-4 py-3 fw-bold text-muted">@counter</td>
+                                    <td class="px-4 py-3 text-capitalize">
+                                        <span class="badge rounded-pill" style="background-color: #4a148c; font-size: 14px;">
+                                            @log.Label
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="badge rounded-pill" style="background-color: #4a148c; font-size: 14px;">
+                                            @log.Confidence.ToString("P2")
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">@log.DetectionTime.ToString("MMM dd, yyyy - HH:mm:ss")</td>
+                                </tr>
+                                counter++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <em>No AI detections have been logged yet. Go to the Home screen and open the camera to start!</em>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const dropdown = document.getElementById('Detection Interval');
+        const tableRows = document.querySelectorAll('tbody tr');
+
+        dropdown.addEventListener('change', function () {
+            const selectedValue = this.value;
+
+            tableRows.forEach(row => {
+                if (row.cells.length<4) return;
+                const confidenceCell = row.cells[2];
+                if (confidenceCell) {
+                    const confidenceText = confidenceCell.textContent.trim();
+                    const confidenceValue = parseFloat(confidenceText.replace('%', '')) / 100;
+                    let showRow = false;
+                    if (selectedValue === '<%50') {
+                        showRow = confidenceValue < 0.5;
+                    } else if (selectedValue === '>%50 & <%85') {
+                        showRow = confidenceValue >= 0.5 && confidenceValue < 0.85;
+                    } else if (selectedValue === '>%85') {
+                        showRow = confidenceValue >= 0.85;
+                    } else {
+                        showRow = true; //All rows if no filter selected
+                    }
+                    row.style.display = showRow ? '' : 'none';
+                }
+            });
+            });
+    </script>
+}

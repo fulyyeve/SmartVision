@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Control Panel";
+}
+
+<style>
+    /* Koyu Mor Temamız */
+    .btn-purple {
+        background-color: #4a148c;
+        color: white;
+        border: none;
+    }
+
+        .btn-purple:hover {
+            background-color: #38006b;
+            color: white;
+        }
+
+    .text-purple {
+        color: #4a148c;
+    }
+</style>
+
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+
+            <h1 class="display-4 fw-bold text-dark mb-3">
+                Hoş Geldin, <span class="text-purple">@User.Identity!.Name</span>!
+            </h1>
+
+            <p class="lead text-muted mb-5">
+                SmartVision Yapay Zeka Kontrol Paneline başarıyla giriş yaptın. Sistem nesne tespiti yapmak için hazır.
+            </p>
+
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+
+                <a asp-controller="Camera" asp-action="Index" class="btn btn-purple btn-lg px-5 shadow-sm fw-bold">
+                    Kamerayı Aç ve Tespite Başla
+                </a>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-dark btn-lg px-4 shadow-sm fw-bold">
+                        Çıkış Yap
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

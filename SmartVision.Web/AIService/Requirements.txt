@@ -1,0 +1,16 @@
+# Requirements for SmartVision AI Service
+flask>=2.2
+flask-cors>=3.0.10
+ultralytics>=8.0.0
+numpy>=1.23
+opencv-python-headless>=4.7.0
+
+# NOTE: ultralytics depends on a compatible PyTorch installation. It's recommended to
+# install torch separately to match your environment (CPU vs GPU/CUDA).
+# Example (CPU-only):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# For GPU/CUDA builds, visit https://pytorch.org/get-started/locally/ and use the
+# installation command that matches your CUDA version.
+
+# To install all non-torch packages at once:
+#   pip install -r Requirements.txt
